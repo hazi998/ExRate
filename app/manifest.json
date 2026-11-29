@@ -1,0 +1,14 @@
+{
+  "name": "ExRate",
+  "short_name": "ExRate",
+  "description": "Canlı döviz kurları ve para birimi çevirici",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "../icon.png", "sizes": "any", "type": "image/png" }
+  ]
+}
