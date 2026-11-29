@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExRate — Canlı döviz takibi ve dönüştürücü</title>
-<link rel="favicon" type="image/png" href="icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
 
 <style>
 :root{
@@ -44,7 +44,7 @@ padding:6px 6px 6px 14px;border-radius:999px
 display:flex;align-items:center;gap:9px;font-weight:650;
 font-size:16px;margin-right:10px;color:var(--ink);text-decoration:none
 }
-.brand img{width:26px;height:26px;border-radius:7px}
+.brand img{width:26px;height:26px;border-radius:7px;object-fit:contain;display:block;flex-shrink:0}
 .ind{
 position:absolute;top:6px;bottom:6px;left:0;width:0;
 border-radius:999px;z-index:0;
@@ -290,7 +290,7 @@ nav a.tab{padding:8px 11px;font-size:13px}
 <span class="ind" id="ind"></span>
 
 <a class="brand" href="#home">
-<img src="logo.png" alt="ExRate Logo">
+<img src="./icon.png" alt="ExRate Logo">
 <span>ExRate</span>
 </a>
 
@@ -303,7 +303,6 @@ nav a.tab{padding:8px 11px;font-size:13px}
 
 <main>
 
-<!-- HOME -->
 <section class="page" id="home">
 <div class="hero center">
 <h1>Döviz kurları,<br>tek bakışta.</h1>
@@ -323,7 +322,7 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 <div class="stage">
 <div class="win" aria-hidden="true">
 <div class="wbar">
-<img alt="" src="icon.ico">
+<img alt="" src="./iconLegacy.ico">
 <b>ExRate 1.1</b>
 <i>&minus;</i><i>&#9633;</i><i>&#10005;</i>
 </div>
@@ -333,7 +332,7 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 
 <div class="wnav glass">
 <span class="wind" id="wind"></span>
-<b><img alt="" src="icon.ico">ExRate</b>
+<b><img alt="" src="./iconLegacy.ico">ExRate</b>
 <span class="wt on">Kurlar</span>
 <span class="wt">Çevirici</span>
 <span class="wsep"></span>
@@ -410,7 +409,6 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 </div>
 </section>
 
-<!-- VERSIONS -->
 <section class="page" id="versions">
 <h2>Versions</h2>
 <p class="lead">İstediğin sürümü indirip kurabilirsin.</p>
@@ -445,7 +443,6 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 </div>
 </section>
 
-<!-- LOGS -->
 <section class="page" id="logs">
 <h2>Logs</h2>
 <p class="lead">ExRate'in sürüm notları.</p>
@@ -480,7 +477,6 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 </div>
 </section>
 
-<!-- ABOUT -->
 <section class="page" id="about">
 <h2>About ExRate</h2>
 <p class="lead">Hızlı bakılan, sade çalışan bir döviz aracı.</p>
@@ -721,7 +717,7 @@ el._r=requestAnimationFrame(k);
 
 const list=$('pvList');
 
-list.innerHTML=FAV.map(([c,n])=>`
+list.innerHTML=FAV.map(([c,n,s])=>`
 <div class="wr">
 <div class="wcd">${c}</div>
 <div class="wn">
