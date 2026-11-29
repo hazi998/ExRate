@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,8 +7,15 @@
 <title>ExRate — Canlı döviz takibi ve dönüştürücü</title>
 <link rel="icon" type="image/png" href="./icon.png">
 <script>
-// Mobilden girilirse Android, değilse PC sürümlerini göster
-document.documentElement.dataset.os=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)?'android':'pc';
+// Platform algılama: iOS, Android ve PC ayrı tutulur
+const ua = navigator.userAgent;
+if (/iPhone|iPad|iPod/i.test(ua)) {
+  document.documentElement.dataset.os = 'ios';
+} else if (/Android/i.test(ua)) {
+  document.documentElement.dataset.os = 'android';
+} else {
+  document.documentElement.dataset.os = 'pc';
+}
 </script>
 
 <style>
@@ -20,7 +28,14 @@ document.documentElement.dataset.os=/Android|iPhone|iPad|iPod|Mobi/i.test(naviga
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-html[data-os=pc] [data-for=android],html[data-os=android] [data-for=pc]{display:none!important}
+html[data-os=pc] [data-for=android],
+html[data-os=pc] [data-for=ios],
+html[data-os=android] [data-for=pc],
+html[data-os=android] [data-for=ios],
+html[data-os=ios] [data-for=pc],
+html[data-os=ios] [data-for=android] {
+  display: none !important;
+}
 body{
 font-family:var(--font);color:var(--ink);background:#fff;
 min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased
@@ -322,6 +337,9 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 </a>
 <a class="btn main" data-for="android" href="https://github.com/hazi998/ExRate-Android/releases/latest/download/ExRate.apk">
 İndir · Android v1.0.0
+</a>
+<a class="btn main" data-for="ios" href="./app/">
+iPhone'da Kullan
 </a>
 <a class="btn" href="#versions">Tüm sürümler</a>
 </div>
