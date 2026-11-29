@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExRate — Canlı döviz takibi ve dönüştürücü</title>
 <link rel="icon" type="image/png" href="./icon.png">
+<script>
+// Mobilden girilirse Android, değilse PC sürümlerini göster
+document.documentElement.dataset.os=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)?'android':'pc';
+</script>
 
 <style>
 :root{
@@ -17,6 +20,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
+html[data-os=pc] [data-for=android],html[data-os=android] [data-for=pc]{display:none!important}
 body{
 font-family:var(--font);color:var(--ink);background:#fff;
 min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased
@@ -309,12 +313,15 @@ nav a.tab{padding:8px 11px;font-size:13px}
 
 <p class="lead">
 Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı gösteren,
-160'tan fazla para birimi arasında anında çeviri yapan Windows uygulaması.
+160'tan fazla para birimi arasında anında çeviri yapan Windows ve Android uygulaması.
 </p>
 
 <div class="btns">
-<a class="btn main" href="https://github.com/hazi998/ExRate/releases/latest/download/ExRate_Setup.exe" download>
+<a class="btn main" data-for="pc" href="https://github.com/hazi998/ExRate/releases/latest/download/ExRate_Setup.exe" download>
 İndir · 1.1-291126
+</a>
+<a class="btn main" data-for="android" href="https://github.com/hazi998/ExRate-Android/releases/latest/download/ExRate.apk">
+İndir · Android v1.0.0
 </a>
 <a class="btn" href="#versions">Tüm sürümler</a>
 </div>
@@ -413,7 +420,22 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 <h2>Versions</h2>
 <p class="lead">İstediğin sürümü indirip kurabilirsin.</p>
 
-<div class="ver glass">
+<div class="ver glass" data-for="android">
+<div>
+<h3>ExRate Android v1.0.0<span class="tag">En son</span></h3>
+<div class="meta">
+<span>29 Kasım 2026</span>
+<span>Android</span>
+<span>ExRate.apk</span>
+</div>
+<p class="note">İlk Android sürümü.</p>
+<p class="note">Canlı kurlar ve para birimi dönüştürücü, dokunmatik ekrana uyarlanmış arayüzle telefonunda.</p>
+<p class="note">Kurulum için tarayıcının veya dosya yöneticisinin "bilinmeyen kaynaklardan yükleme" iznine ihtiyaç olabilir.</p>
+</div>
+<a class="btn main" href="https://github.com/hazi998/ExRate-Android/releases/download/v1.0.0/ExRate.apk">İndir</a>
+</div>
+
+<div class="ver glass" data-for="pc">
 <div>
 <h3>1.1-291126<span class="tag">En son</span></h3>
 <div class="meta">
@@ -428,7 +450,7 @@ Dolar, euro, sterlin ve daha fazlasının Türk lirası karşılığını canlı
 <a class="btn main" href="https://github.com/hazi998/ExRate/releases/download/1.1-291126/ExRate_Setup.exe" download>İndir</a>
 </div>
 
-<div class="ver glass">
+<div class="ver glass" data-for="pc">
 <div>
 <h3>1.0-271126<span class="tag">Legacy</span></h3>
 <div class="meta">
@@ -504,10 +526,10 @@ an güncelleyebilirsin.
 <div class="card glass">
 <h3>Teknik özet</h3>
 <dl>
-<dt>Platform</dt><dd>Windows</dd>
+<dt>Platform</dt><dd>Windows, Android</dd>
 <dt>Takip edilenler</dt><dd>USD EUR GBP CHF JPY SAR RUB</dd>
 <dt>Baz para birimi</dt><dd>TRY</dd>
-<dt>Altyapı</dt><dd>Python, WebView2</dd>
+<dt>Altyapı</dt><dd>Python, WebView2, Capacitor</dd>
 <dt>Sürüm</dt><dd>1.1-291126</dd>
 </dl>
 </div>
